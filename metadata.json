@@ -1,0 +1,10 @@
+{
+  "name": "Remix Theater Fullday",
+  "description": "Real-time group and private messaging app featuring Panggung Utama stage chat, 8-character PIN friend discovery, photo \u0026 device file sharing, stage emojis, read receipts, and Google Play compliance controls.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "app": {
+    "name": "Theater Fullday",
+    "shortName": "Theater",
+    "packageName": "com.theaterfullday.app",
+    "category": "Communication",
+    "defaultLanguage": "id-ID",
+    "developerContactEmail": "fulldaytheater@gmail.com",
+    "shortDescription": "Obrolan panggung terbuka, chat pribadi dengan PIN 8 karakter, voice note, call, dan kirim file.",
+    "fullDescription": "Theater Fullday adalah aplikasi obrolan real-time untuk komunitas panggung dan percakapan pribadi. Bergabung di Panggung Utama dengan daftar siapa yang hadir secara langsung, tambahkan teman menggunakan PIN 8 karakter, kirim voice note, lakukan panggilan suara 1-on-1, kirim foto terkompresi dan file langsung dari perangkat, serta nikmati emoji dan suara notifikasi khas anak panggung."
+  },
+  "publicUrls": {
+    "privacyPolicyPath": "/privacy.html",
+    "termsOfServicePath": "/terms.html",
+    "accountDeletionPath": "/delete-account.html",
+    "digitalAssetLinksPath": "/.well-known/assetlinks.json",
+    "webManifestPath": "/manifest.webmanifest"
+  },
+  "dataSafety": {
+    "collectsOrSharesUserData": true,
+    "dataEncryptedInTransit": true,
+    "providesAccountCreation": true,
+    "providesInAppAccountDeletion": true,
+    "providesWebAccountDeletionUrl": true,
+    "accountDeletionInstructions": "Buka Profil & PIN > Hapus Akun Permanen > ketik HAPUS dan konfirmasi verifikasi login.",
+    "dataTypes": [
+      {
+        "category": "Personal info",
+        "dataType": "Name",
+        "collected": true,
+        "sharedWithThirdParties": false,
+        "ephemeral": false,
+        "required": true,
+        "purposes": ["App functionality", "Account management"]
+      },
+      {
+        "category": "Personal info",
+        "dataType": "Email address",
+        "collected": true,
+        "sharedWithThirdParties": false,
+        "ephemeral": false,
+        "required": true,
+        "purposes": ["App functionality", "Account management", "Fraud prevention, security, and compliance"]
+      },
+      {
+        "category": "Personal info",
+        "dataType": "User IDs",
+        "collected": true,
+        "sharedWithThirdParties": false,
+        "ephemeral": false,
+        "required": true,
+        "purposes": ["App functionality", "Account management"]
+      },
+      {
+        "category": "Messages",
+        "dataType": "Other in-app messages",
+        "collected": true,
+        "sharedWithThirdParties": false,
+        "ephemeral": false,
+        "required": false,
+        "purposes": ["App functionality", "Fraud prevention, security, and compliance"]
+      },
+      {
+        "category": "Photos and videos",
+        "dataType": "Photos",
+        "collected": true,
+        "sharedWithThirdParties": false,
+        "ephemeral": false,
+        "required": false,
+        "purposes": ["App functionality"]
+      },
+      {
+        "category": "Audio",
+        "dataType": "Voice or sound recordings",
+        "collected": true,
+        "sharedWithThirdParties": false,
+        "ephemeral": false,
+        "required": false,
+        "purposes": ["App functionality"]
+      },
+      {
+        "category": "Files and docs",
+        "dataType": "Files and docs",
+        "collected": true,
+        "sharedWithThirdParties": false,
+        "ephemeral": false,
+        "required": false,
+        "purposes": ["App functionality"]
+      }
+    ]
+  },
+  "appContentDeclarations": {
+    "userGeneratedContent": {
+      "enabled": true,
+      "inAppReporting": true,
+      "inAppUserBlocking": true,
+      "termsAcceptanceNotice": true,
+      "moderationCollection": "reports"
+    },
+    "containsAds": false,
+    "targetAudience": "13+ (Remaja & Dewasa)",
+    "appAccess": {
+      "restrictedParts": true,
+      "instructionsForReviewers": "Masuk menggunakan akun Google atau daftar akun baru melalui email/kata sandi di layar login."
+    }
+  },
+  "twaAndroidPackaging": {
+    "manifestUrl": "/manifest.webmanifest",
+    "assetLinksFile": "/.well-known/assetlinks.json",
+    "icons": [
+      "/pwa-192x192.png",
+      "/pwa-512x512.png",
+      "/pwa-maskable-512x512.png"
+    ]
+  }
+}

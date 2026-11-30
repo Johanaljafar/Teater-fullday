@@ -1,0 +1,30 @@
+# Theater Fullday Security Specification
+
+## 1. Data Invariants
+1. A user profile at `/users/{userId}` can only be created or modified by `request.auth.uid == userId`, with `incoming().uid == userId`, `createdAt == request.time`, and optional `photoUrl` restricted to empty string, an `https://` URL (<= 2000 chars), or a compressed `data:image/(jpeg|png|webp);base64,` URI (<= 150000 chars).
+2. Private PII (`/users/{userId}/private/{docId}`) is readable and writable exclusively by `userId == request.auth.uid`.
+3. Friend links at `/users/{userId}/friends/{friendId}` require `friendId != userId`, `exists(/databases/$(database)/documents/users/$(friendId))`, and can ONLY be created by the recipient accepting an existing pending friend request (`/friendRequests/{fromUid}_{toUid}`) that is atomically deleted in the same batch while both friend links exist after commit.
+4. PIN documents at `/pins/{pinCode}` require an exact 8-character alphanumeric uppercase PIN ID (`^[A-Z0-9]{8}$`), cannot be listed (`allow list: if false`), cannot be overwritten (`allow update: if false`), can only be created with `incoming().uid == request.auth.uid`, and can only be deleted by the owning UID (`existing().uid == request.auth.uid`).
+5. Chat messages at `/chats/{chatId}/messages/{messageId}` only allow creating with `incoming().uid == request.auth.uid` and `incoming().createdAt == request.time`, allow private chat recipients (`existing().uid != request.auth.uid`) to update only `read: true`, disallow deletion (`allow delete: if false`), restrict private chats (`chatId != 'panggung-utama'`) strictly to the two UIDs encoded in `chatId` (`uidA_uidB`), and enforce strict union validation for `file` messages (`https://` `fileUrl`, inline base64 `fileData` <= 800 KB, or deterministic `fileId` + `fileChunkCount` 1..16) and `audio` voice notes (`data:audio/...;base64,...` <= 450 KB, optional `audioDurationSec` 0..120).
+6. Blocked users at `/users/{userId}/blocked/{blockedUid}` are readable, creatable (`blockedUid != userId`, `blockedAt == request.time`), and deletable exclusively by `isOwner(userId)`.
+7. Content abuse reports at `/reports/{reportId}` are write-only (`allow get, list, update, delete: if false`), require `reporterUid == request.auth.uid`, `reportedUid != request.auth.uid`, `canAccessChat(incoming().chatId)`, and `createdAt == request.time`.
+8. Account deletion permits `isOwner(userId)` to delete their `/users/{userId}` profile, `/users/{userId}/private/{docId}` PII, `/users/{userId}/friends/{friendId}`, `/users/{userId}/blocked/{blockedUid}`, owned `/pins/{pinCode}`, participating `/friendRequests/{requestId}`, and owned `/statusPosts/{postId}`.
+9. Friend requests at `/friendRequests/{requestId}` enforce `requestId == incoming().fromUid + '_' + incoming().toUid`, `incoming().fromUid == request.auth.uid`, `incoming().fromUid != incoming().toUid`, valid target user existence, disallow updates (`allow update: if false`), restrict reads/list/delete strictly to `fromUid` or `toUid`, and prevent senders from self-accepting their own outgoing request.
+10. Status feed posts at `/statusPosts/{postId}` require `visibility == 'public'`, `incoming().uid == request.auth.uid`, `createdAt == request.time`, either non-empty text (<= 600 chars) or a strictly allowlisted HTTPS YouTube/TikTok/Instagram video payload, disallow updates, and restrict deletion exclusively to `existing().uid == request.auth.uid`.
+11. File attachment chunks at `/chats/{chatId}/fileChunks/{chunkId}` enforce `canAccessChat(chatId)`, `incoming().uid == request.auth.uid`, deterministic `chunkId == fileId + '_' + string(chunkIndex)` with `chunkIndex` in `0..15`, `data.size() <= 700000`, `createdAt == request.time`, `allow list: if false`, and `allow update, delete: if false`.
+12. Voice calls at `/calls/{callId}` and ICE candidate subcollections (`callerCandidates`, `calleeCandidates`) restrict reads/list exclusively to `callerUid` or `calleeUid`, require `callerUid == request.auth.uid` on creation with `status == 'ringing'`, lock terminal call states (`ended`, `declined`, `missed`), allow only `calleeUid` to write `answer` when transitioning `ringing` -> `active`, and validate ICE candidates against the parent call session.
+13. Stage room presence at `/chats/{chatId}/presence/{userId}` is allowed only for `chatId == 'panggung-utama'`, lets `isOwner(userId)` create/update (`lastActiveAt == request.time`) or delete their own presence doc without exposing PII (`email`/`pin`), and restricts `get`/`list` to signed-in users viewing `online == true` attendees.
+
+## 2. Dirty Dozen Attack Payloads
+1. Shadow Field Injection on User Profile: `{ uid, name, status, online, lastSeen, createdAt, isAdmin: true }` -> REJECTED (`hasOnly` check).
+2. Profile Spoofing: User B attempts to create or delete `/users/{userA}` -> REJECTED (`isOwner(userId)` check).
+3. PII Snooping: User B reads `/users/{userA}/private/info` -> REJECTED (`isOwner(userId)` check).
+4. Blanket User Scraping: `listDocs('/users')` -> REJECTED (`allow list: if false`).
+5. PIN Enumeration: `listDocs('/pins')` -> REJECTED (`allow list: if false`).
+6. PIN Hijacking: User B attempts to overwrite or delete `/pins/{pinA}` -> REJECTED (`allow update: if false`, `existing().uid == request.auth.uid`).
+7. Invalid PIN Format: Creating `/pins/short` -> REJECTED (`pinCode.matches('^[A-Z0-9]{8}$')`).
+8. Orphaned Friend Link: Adding non-existent `friendId` -> REJECTED (`exists(...)` check).
+9. Private Chat Eavesdropping: User C reads `/chats/{uidA}_{uidB}/messages` -> REJECTED (`canAccessChat(chatId)` check).
+10. Message Impersonation: User A posts message with `uid: userB` -> REJECTED (`incoming().uid == request.auth.uid`).
+11. Backdated Message/Report Timestamp: Created with `createdAt: clientPastTime` -> REJECTED (`incoming().createdAt == request.time`).
+12. Report Snooping / Forgery: User C reads `/reports/{id}` or submits report with `reporterUid: userA` -> REJECTED (`allow get, list: if false`, `incoming().reporterUid == request.auth.uid`).

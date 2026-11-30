@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kebijakan Privasi — Theater Fullday</title>
+    <meta
+      name="description"
+      content="Kebijakan Privasi resmi aplikasi Theater Fullday mengenai pengelolaan data akun, pesan, foto, dan file."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #0f1016;
+        color: #f4f4f8;
+        line-height: 1.65;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding-bottom: 20px;
+        margin-bottom: 28px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.75rem;
+        color: #ffffff;
+      }
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 1.15rem;
+        color: #f59e0b;
+      }
+      p,
+      li {
+        color: #c4c7d6;
+        font-size: 0.96rem;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      a {
+        color: #a5a8ff;
+      }
+      .card {
+        background: #171822;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin-top: 20px;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 28px;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Kebijakan Privasi Theater Fullday</h1>
+        <p>Pembaruan terakhir: 29 November 2026 · Pengembang: Theater Fullday</p>
+      </header>
+
+      <p>
+        Theater Fullday berkomitmen melindungi privasi pengguna saat menggunakan ruang obrolan
+        <strong>Panggung Utama</strong>, percakapan pribadi dengan PIN 8 karakter, serta fitur
+        berbagi foto dan file.
+      </p>
+
+      <h2>1. Data yang Kami Kumpulkan</h2>
+      <ul>
+        <li>
+          <strong>Informasi Akun:</strong> Alamat email, nama tampilan, dan pengidentifikasi unik
+          (UID) melalui Firebase Authentication (Google Sign-In atau Email/Kata Sandi).
+        </li>
+        <li>
+          <strong>Profil &amp; PIN Pertemanan:</strong> Nama tampilan, teks status, status online,
+          PIN 8 karakter, daftar kontak teman, serta daftar pengguna yang Anda blokir.
+        </li>
+        <li>
+          <strong>Konten Obrolan, Suara &amp; Lampiran:</strong> Pesan teks, foto terkompresi,
+          rekaman suara (voice note), sinyal panggilan suara 1-on-1 (WebRTC dengan izin mikrofon),
+          daftar kehadiran Panggung Utama, serta file yang Anda kirim menggunakan Cloud Firestore dan
+          Firebase Storage.
+        </li>
+        <li>
+          <strong>Laporan Moderasi:</strong> Data laporan pelanggaran yang Anda kirimkan untuk
+          menjaga keamanan komunitas.
+        </li>
+      </ul>
+
+      <h2>2. Tujuan Penggunaan Data</h2>
+      <ul>
+        <li>Menyediakan autentikasi akun dan sinkronisasi profil secara aman.</li>
+        <li>Menghubungkan pengguna melalui PIN pertemanan 8 karakter dan menampilkan kehadiran di Panggung Utama.</li>
+        <li>Mengirim dan menampilkan pesan teks, voice note, panggilan suara, foto, file, indikator mengetik, dan tanda dibaca secara real-time.</li>
+        <li>Menjalankan fitur moderasi konten (blokir pengguna dan pelaporan pesan) sesuai standar keamanan Google Play.</li>
+      </ul>
+
+      <h2>3. Penyimpanan, Keamanan &amp; Pihak Ketiga</h2>
+      <p>
+        Data aplikasi disimpan menggunakan layanan Google Firebase (Firebase Authentication, Cloud
+        Firestore, dan Firebase Storage) dengan enkripsi saat transit (HTTPS/TLS) dan aturan akses
+        keamanan berbasis kepemilikan pengguna. Kami tidak menjual data pribadi Anda kepada pihak
+        ketiga.
+      </p>
+
+      <h2>4. Hak Pengguna &amp; Penghapusan Akun</h2>
+      <p>
+        Anda dapat memperbarui nama tampilan dan status kapan saja, memblokir atau membuka blokir
+        pengguna lain, serta menghapus akun beserta data terkait secara permanen langsung dari dalam
+        aplikasi melalui menu <strong>Profil &amp; PIN &gt; Hapus Akun Permanen</strong>.
+      </p>
+
+      <div class="card">
+        <strong>Kontak Pengembang &amp; Privasi</strong>
+        <p style="margin: 6px 0 0">
+          Jika Anda memiliki pertanyaan terkait kebijakan privasi atau permintaan penghapusan data,
+          hubungi kami di <a href="mailto:fulldaytheater@gmail.com">fulldaytheater@gmail.com</a>.
+        </p>
+      </div>
+
+      <nav class="nav" aria-label="Tautan terkait">
+        <a href="/">Kembali ke Aplikasi</a>
+        <a href="/terms.html">Syarat &amp; Ketentuan</a>
+        <a href="/delete-account.html">Penghapusan Akun</a>
+      </nav>
+    </main>
+  </body>
+</html>
