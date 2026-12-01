@@ -1,13 +1,16 @@
 node_modules/
 build/
+.gradle/
+app/build/
 dist/
 coverage/
 .DS_Store
 *.log
+*-debug.log
 .env*
 !.env.example
 *.jks
 *.keystore
+!debug.keystore
 keystore.properties
 play-service-account.json
-

@@ -329,14 +329,17 @@ service cloud.firestore {
       allow create: if isOwner(userId)
         && isValidId(userId)
         && isValidUserProfile(incoming(), userId)
-        && incoming().createdAt == request.time
-        && incoming().lastSeen == request.time;
+        && incoming().createdAt is timestamp
+        && incoming().createdAt <= request.time
+        && incoming().lastSeen is timestamp
+        && incoming().lastSeen <= request.time;
       allow update: if isOwner(userId)
         && isValidId(userId)
         && isValidUserProfile(incoming(), userId)
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
-        && incoming().lastSeen == request.time
+        && incoming().lastSeen is timestamp
+        && incoming().lastSeen <= request.time
         && (
           incoming().diff(existing()).affectedKeys().hasOnly(['online', 'lastSeen']) ||
           incoming().diff(existing()).affectedKeys().hasOnly(['status', 'lastSeen']) ||
@@ -353,13 +356,15 @@ service cloud.firestore {
           && isValidId(userId)
           && isValidId(docId)
           && isValidPrivateInfo(incoming(), userId)
-          && incoming().updatedAt == request.time;
+          && incoming().updatedAt is timestamp
+          && incoming().updatedAt <= request.time;
         allow update: if isOwner(userId)
           && isValidId(userId)
           && isValidId(docId)
           && isValidPrivateInfo(incoming(), userId)
           && incoming().uid == existing().uid
-          && incoming().updatedAt == request.time
+          && incoming().updatedAt is timestamp
+          && incoming().updatedAt <= request.time
           && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
         allow delete: if isOwner(userId) && isValidId(userId) && isValidId(docId);
       }
@@ -372,7 +377,8 @@ service cloud.firestore {
           && isValidId(friendId)
           && userId != friendId
           && isValidFriendLink(incoming())
-          && incoming().addedAt == request.time
+          && incoming().addedAt is timestamp
+          && incoming().addedAt <= request.time
           && (
             (
               request.auth.uid == userId &&
@@ -403,7 +409,8 @@ service cloud.firestore {
           && isValidId(blockedUid)
           && userId != blockedUid
           && isValidBlockedUser(incoming(), blockedUid)
-          && incoming().blockedAt == request.time;
+          && incoming().blockedAt is timestamp
+          && incoming().blockedAt <= request.time;
         allow update: if false;
         allow delete: if isOwner(userId) && isValidId(userId) && isValidId(blockedUid);
       }
@@ -415,7 +422,8 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && isValidPinId(pinCode)
         && isValidPinMapping(incoming())
-        && incoming().createdAt == request.time;
+        && incoming().createdAt is timestamp
+        && incoming().createdAt <= request.time;
       allow update: if false;
       allow delete: if isSignedIn()
         && isValidPinId(pinCode)
@@ -431,7 +439,8 @@ service cloud.firestore {
         && isValidChatMessage(incoming())
         && incoming().uid == request.auth.uid
         && (!('read' in incoming()) || incoming().read == false)
-        && incoming().createdAt == request.time;
+        && incoming().createdAt is timestamp
+        && incoming().createdAt <= request.time;
       allow update: if isValidChatId(chatId)
         && isValidId(messageId)
         && chatId != 'panggung-utama'
@@ -456,7 +465,8 @@ service cloud.firestore {
         && isValidFileChunk(incoming())
         && incoming().uid == request.auth.uid
         && chunkId == incoming().fileId + '_' + string(incoming().chunkIndex)
-        && incoming().createdAt == request.time;
+        && incoming().createdAt is timestamp
+        && incoming().createdAt <= request.time;
       allow update, delete: if false;
     }
 
@@ -472,7 +482,8 @@ service cloud.firestore {
         && canAccessChat(chatId)
         && isOwner(userId)
         && isValidTypingStatus(incoming(), userId)
-        && incoming().updatedAt == request.time;
+        && incoming().updatedAt is timestamp
+        && incoming().updatedAt <= request.time;
       allow update: if isValidChatId(chatId)
         && isValidId(userId)
         && chatId != 'panggung-utama'
@@ -480,7 +491,8 @@ service cloud.firestore {
         && isOwner(userId)
         && isValidTypingStatus(incoming(), userId)
         && incoming().uid == existing().uid
-        && incoming().updatedAt == request.time
+        && incoming().updatedAt is timestamp
+        && incoming().updatedAt <= request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['isTyping', 'updatedAt']);
       allow delete: if false;
     }
@@ -497,13 +509,15 @@ service cloud.firestore {
         && chatId == 'panggung-utama'
         && isValidId(userId)
         && isValidStagePresence(incoming(), userId)
-        && incoming().lastActiveAt == request.time;
+        && incoming().lastActiveAt is timestamp
+        && incoming().lastActiveAt <= request.time;
       allow update: if isOwner(userId)
         && chatId == 'panggung-utama'
         && isValidId(userId)
         && isValidStagePresence(incoming(), userId)
         && incoming().uid == existing().uid
-        && incoming().lastActiveAt == request.time
+        && incoming().lastActiveAt is timestamp
+        && incoming().lastActiveAt <= request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'status', 'photoUrl', 'online', 'lastActiveAt']);
       allow delete: if isOwner(userId)
         && chatId == 'panggung-utama'
@@ -517,7 +531,8 @@ service cloud.firestore {
         && isValidContentReport(incoming())
         && isValidChatId(incoming().chatId)
         && canAccessChat(incoming().chatId)
-        && incoming().createdAt == request.time;
+        && incoming().createdAt is timestamp
+        && incoming().createdAt <= request.time;
       allow update, delete: if false;
     }
 
@@ -530,7 +545,8 @@ service cloud.firestore {
         && isValidFriendRequest(incoming())
         && incoming().fromUid == request.auth.uid
         && requestId == incoming().fromUid + '_' + incoming().toUid
-        && incoming().createdAt == request.time
+        && incoming().createdAt is timestamp
+        && incoming().createdAt <= request.time
         && exists(/databases/$(database)/documents/users/$(incoming().toUid))
         && !exists(/databases/$(database)/documents/users/$(incoming().fromUid)/friends/$(incoming().toUid));
       allow update: if false;
@@ -546,7 +562,8 @@ service cloud.firestore {
         && isValidId(postId)
         && isValidStatusPost(incoming())
         && incoming().uid == request.auth.uid
-        && incoming().createdAt == request.time;
+        && incoming().createdAt is timestamp
+        && incoming().createdAt <= request.time;
       allow update: if false;
       allow delete: if isSignedIn()
         && isValidId(postId)
@@ -562,8 +579,10 @@ service cloud.firestore {
         && incoming().callerUid == request.auth.uid
         && incoming().status == 'ringing'
         && !('answer' in incoming())
-        && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time
+        && incoming().createdAt is timestamp
+        && incoming().createdAt <= request.time
+        && incoming().updatedAt is timestamp
+        && incoming().updatedAt <= request.time
         && canAccessChat(incoming().chatId)
         && exists(/databases/$(database)/documents/users/$(incoming().calleeUid));
       allow update: if isValidId(callId)
@@ -575,7 +594,8 @@ service cloud.firestore {
         && incoming().chatId == existing().chatId
         && incoming().offer == existing().offer
         && incoming().createdAt == existing().createdAt
-        && incoming().updatedAt == request.time
+        && incoming().updatedAt is timestamp
+        && incoming().updatedAt <= request.time
         && (
           (
             request.auth.uid == existing().calleeUid &&
@@ -599,7 +619,8 @@ service cloud.firestore {
           && isValidId(candidateId)
           && isSignedIn()
           && isValidIceCandidate(incoming(), request.auth.uid)
-          && incoming().createdAt == request.time
+          && incoming().createdAt is timestamp
+          && incoming().createdAt <= request.time
           && get(/databases/$(database)/documents/calls/$(callId)).data.callerUid == request.auth.uid
           && incoming().callerUid == get(/databases/$(database)/documents/calls/$(callId)).data.callerUid
           && incoming().calleeUid == get(/databases/$(database)/documents/calls/$(callId)).data.calleeUid;
@@ -613,7 +634,8 @@ service cloud.firestore {
           && isValidId(candidateId)
           && isSignedIn()
           && isValidIceCandidate(incoming(), request.auth.uid)
-          && incoming().createdAt == request.time
+          && incoming().createdAt is timestamp
+          && incoming().createdAt <= request.time
           && get(/databases/$(database)/documents/calls/$(callId)).data.calleeUid == request.auth.uid
           && incoming().callerUid == get(/databases/$(database)/documents/calls/$(callId)).data.callerUid
           && incoming().calleeUid == get(/databases/$(database)/documents/calls/$(callId)).data.calleeUid;
